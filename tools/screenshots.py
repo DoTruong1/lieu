@@ -8,16 +8,18 @@ import html, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'assets'
 
-P = {
-    'dark': dict(name='lieu-dark', bg='#141c1f', dim='#11181a', deep='#0b1012', panel='#1a2427', sel='#2c3d46', line='#1a2427',
-                 border='#26343a', lnr='#606c6a', fg='#d2dcd6', hi='#e4ebe7', fg2='#c2ccc7', muted='#9fb0aa', cmt='#7e908b',
-                 kw='#7ab2dc', fn='#81cdac', str='#d2d88a', type='#dfb490', num='#c5a9e6', esc='#79c2c0',
-                 warn='#e9c260', err='#e18885', sig='#7ae4aa', add='#81cdac', mod='#7ab2dc'),
-    'light': dict(name='lieu-light', bg='#edf2ef', dim='#e4ebe7', deep='#d7e1dc', panel='#e1e9e5', sel='#c3d9d1', line='#e4ebe7',
-                  border='#c8d4cf', lnr='#7e8985', fg='#1f2e2c', hi='#132020', fg2='#2f403c', muted='#4d605b', cmt='#5c6d66',
-                  kw='#1c699a', fn='#007a56', str='#6b6f00', type='#8d5d30', num='#725196', esc='#1f7471',
-                  warn='#8e6000', err='#aa4144', sig='#007d3c', add='#007a56', mod='#1c699a'),
-}
+import json as _json
+_PAL = _json.loads((ROOT / 'palette.json').read_text())
+
+
+def _roles(c, line):
+    return dict(name=c['name'], bg=c['bg'], dim=c['bg_dim'], deep=c['bg_deep'], panel=c['panel'], sel=c['sel'], line=line,
+                border=c['border'], lnr=c['lnr'], fg=c['fg'], hi=c['fg_hi'], fg2=c['fg2'], muted=c['muted'], cmt=c['comment'],
+                kw=c['keyword'], fn=c['function'], str=c['string'], type=c['type'], num=c['number'], esc=c['number'],
+                warn=c['warning'], err=c['error'], sig=c['accent'], add=c['function'], mod=c['keyword'])
+
+
+P = {'dark': _roles(_PAL['dark'], _PAL['dark']['panel']), 'light': _roles(_PAL['light'], _PAL['light']['bg_dim'])}
 
 # (role, text) — role là khoá trong P
 CODE = [
@@ -133,7 +135,7 @@ html,body{{margin:0;width:{w}px;height:{h}px;background:{bg};overflow:hidden;-we
 def hero():
     d, l = P['dark'], P['light']
     sw = ''.join(f'<span style="width:44px;height:44px;border-radius:12px;background:{d[k]};display:inline-block"></span>'
-                 for k in ('kw', 'fn', 'str', 'type', 'num', 'esc', 'warn', 'err'))
+                 for k in ('kw', 'fn', 'str', 'type', 'num', 'sig', 'warn', 'err'))
     body = f'''
 <div style="position:relative;width:1600px;height:900px;background:{d['deep']};overflow:hidden;font-family:{UI}">
   <div style="position:absolute;left:96px;top:96px;width:520px">
@@ -156,7 +158,7 @@ def preview(mode):
 
 def palette():
     roles = [('kw', 'keyword'), ('fn', 'function'), ('str', 'string'), ('type', 'type'), ('num', 'number'),
-             ('esc', 'special'), ('warn', 'warning'), ('err', 'error'), ('sig', 'accent')]
+             ('sig', 'accent'), ('warn', 'warning'), ('err', 'error')]
     blocks = []
     for mode in ('dark', 'light'):
         c = P[mode]
@@ -177,7 +179,7 @@ def palette():
 def social():
     d = P['dark']
     sw = ''.join(f'<span style="width:34px;height:34px;border-radius:9px;background:{d[k]};display:inline-block"></span>'
-                 for k in ('kw', 'fn', 'str', 'type', 'num', 'esc', 'warn', 'err'))
+                 for k in ('kw', 'fn', 'str', 'type', 'num', 'sig', 'warn', 'err'))
     body = f'''
 <div style="position:relative;width:1280px;height:640px;background:{d['deep']};overflow:hidden;font-family:{UI}">
   <div style="position:absolute;left:72px;top:92px;width:470px">

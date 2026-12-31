@@ -4,43 +4,41 @@ name = "lieu-light"
 origin_url = "https://github.com/DoTruong1/lieu"
 
 [colors]
-foreground = "#1f2e2c"
-background = "#edf2ef"
-cursor_bg = "#007d3c"
-cursor_fg = "#edf2ef"
-cursor_border = "#007d3c"
-selection_bg = "#c3d9d1"
-selection_fg = "#132020"
-scrollbar_thumb = "#c8d4cf"
-split = "#c8d4cf"
-visual_bell = "#dbe4df"
+foreground = "#213324"
+background = "#eff2ec"
+cursor_bg = "#007c2c"
+cursor_fg = "#eff2ec"
+cursor_border = "#007c2c"
+selection_bg = "#c6d9cc"
+selection_fg = "#142418"
+scrollbar_thumb = "#cad5cb"
+split = "#cad5cb"
+visual_bell = "#e6ebe3"
 compose_cursor = "#8e6000"
-ansi = ["#1f2e2c", "#aa4144", "#007a56", "#8e6000", "#1c699a", "#725196", "#1f7471", "#c9d3ce"]
-brights = ["#5c6d66", "#be5454", "#007d3c", "#a07200", "#317bad", "#8462a9", "#2a8a86", "#f7faf8"]
-
-[colors.indexed]
+ansi = ["#213324", "#aa4144", "#0f6a31", "#8e6000", "#195579", "#5b5f9c", "#007772", "#c9d3cb"]
+brights = ["#5d6e64", "#be5454", "#007c2c", "#a07200", "#2f6f99", "#7175b3", "#178a85", "#f7faf6"]
 
 [colors.tab_bar]
-background = "#dbe4df"
-inactive_tab_edge = "#c8d4cf"
+background = "#dce4d9"
+inactive_tab_edge = "#cad5cb"
 
 [colors.tab_bar.active_tab]
-bg_color = "#edf2ef"
-fg_color = "#132020"
+bg_color = "#eff2ec"
+fg_color = "#142418"
 intensity = "Bold"
 
 [colors.tab_bar.inactive_tab]
-bg_color = "#dbe4df"
-fg_color = "#4d605b"
+bg_color = "#dce4d9"
+fg_color = "#475b50"
 
 [colors.tab_bar.inactive_tab_hover]
-bg_color = "#c3d9d1"
-fg_color = "#1f2e2c"
+bg_color = "#c6d9cc"
+fg_color = "#213324"
 
 [colors.tab_bar.new_tab]
-bg_color = "#dbe4df"
-fg_color = "#5c6d66"
+bg_color = "#dce4d9"
+fg_color = "#5d6e64"
 
 [colors.tab_bar.new_tab_hover]
-bg_color = "#c3d9d1"
-fg_color = "#007d3c"
+bg_color = "#c6d9cc"
+fg_color = "#007c2c"

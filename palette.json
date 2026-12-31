@@ -1,0 +1,25 @@
+{
+  "_comment": "Nguồn duy nhất của bảng màu Liễu. Sửa ở đây rồi chạy tools/build.py.",
+  "dark": {
+    "name": "lieu-dark",
+    "bg": "#141c1a", "bg_dim": "#111816", "bg_deep": "#0d1312", "panel": "#1a2421",
+    "sel": "#2a3b36", "sel2": "#22302c", "border": "#263530", "faint": "#34463f", "lnr": "#5e6e67",
+    "fg": "#c5dbc8", "fg_hi": "#e2ede4", "fg2": "#b5c9b9", "muted": "#9bb1a4", "comment": "#7a8b81", "subtle": "#6a7c72",
+    "keyword": "#73adcc", "function": "#85cf95", "string": "#cce298", "type": "#d3ac8a", "number": "#8bd7d7",
+    "accent": "#85eba3", "warning": "#e9c260", "error": "#e18885",
+    "diff_add": "#1f3329", "diff_change": "#1c2c38", "diff_delete": "#2e2224", "diff_text": "#28405a",
+    "ansi": ["#1a2421", "#e18885", "#85cf95", "#e9c260", "#73adcc", "#a9b4e3", "#8bd7d7", "#b5c9b9",
+             "#6a7c72", "#f99e9b", "#85eba3", "#ffd977", "#8cc3e2", "#c3ccf2", "#a6e6e3", "#e2ede4"]
+  },
+  "light": {
+    "name": "lieu-light",
+    "bg": "#eff2ec", "bg_dim": "#e6ebe3", "bg_deep": "#dce4d9", "panel": "#e3e9e0",
+    "sel": "#c6d9cc", "sel2": "#d3e1d6", "border": "#cad5cb", "faint": "#b0bdb2", "lnr": "#7c8a80",
+    "fg": "#213324", "fg_hi": "#142418", "fg2": "#304436", "muted": "#475b50", "comment": "#5d6e64", "subtle": "#66776c",
+    "keyword": "#195579", "function": "#0f6a31", "string": "#6b6f0e", "type": "#80562f", "number": "#007772",
+    "accent": "#007c2c", "warning": "#8e6000", "error": "#aa4144",
+    "diff_add": "#d3eadb", "diff_change": "#d5e3ee", "diff_delete": "#f3d9d7", "diff_text": "#b7d2e8",
+    "ansi": ["#213324", "#aa4144", "#0f6a31", "#8e6000", "#195579", "#5b5f9c", "#007772", "#c9d3cb",
+             "#5d6e64", "#be5454", "#007c2c", "#a07200", "#2f6f99", "#7175b3", "#178a85", "#f7faf6"]
+  }
+}

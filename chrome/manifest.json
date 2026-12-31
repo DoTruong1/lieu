@@ -1,114 +1,114 @@
 {
   "manifest_version": 3,
   "name": "lieu-dark",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Liễu (Willow) — nền mực xanh nước, chữ màu lá.",
   "theme": {
     "colors": {
       "frame": [
-        7,
-        11,
-        13
+        8,
+        13,
+        11
       ],
       "frame_inactive": [
-        14,
-        20,
-        22
+        13,
+        19,
+        18
       ],
       "frame_incognito": [
-        7,
-        11,
-        13
+        8,
+        13,
+        11
       ],
       "frame_incognito_inactive": [
-        14,
-        20,
-        22
+        13,
+        19,
+        18
       ],
       "background_tab": [
-        7,
-        11,
-        13
+        8,
+        13,
+        11
       ],
       "background_tab_inactive": [
-        14,
-        20,
-        22
+        13,
+        19,
+        18
       ],
       "toolbar": [
-        43,
+        42,
         59,
-        66
+        53
       ],
       "toolbar_text": [
-        228,
-        235,
-        231
+        226,
+        237,
+        228
       ],
       "toolbar_button_icon": [
         181,
-        194,
-        188
+        201,
+        185
       ],
       "toolbar_button_icon_hover": [
-        228,
-        235,
-        231
+        226,
+        237,
+        228
       ],
       "tab_text": [
-        242,
-        246,
-        244
+        226,
+        237,
+        228
       ],
       "tab_background_text": [
-        159,
-        176,
-        170
+        155,
+        177,
+        164
       ],
       "tab_background_text_inactive": [
-        126,
-        144,
-        139
+        122,
+        139,
+        129
       ],
       "bookmark_text": [
-        194,
-        204,
-        199
+        181,
+        201,
+        185
       ],
       "omnibox_background": [
         20,
         28,
-        31
+        26
       ],
       "omnibox_text": [
-        228,
-        235,
-        231
+        226,
+        237,
+        228
       ],
       "ntp_background": [
         20,
         28,
-        31
+        26
       ],
       "ntp_text": [
-        210,
-        220,
-        214
+        197,
+        219,
+        200
       ],
       "ntp_link": [
-        122,
-        228,
-        170
+        133,
+        235,
+        163
       ],
       "ntp_header": [
-        43,
+        42,
         59,
-        66
+        53
       ],
       "button_background": [
-        43,
+        42,
         59,
-        66
+        53
       ]
     },
     "properties": {

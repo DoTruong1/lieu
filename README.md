@@ -27,10 +27,10 @@ The image behind it is a willow leaning over still water. In the Vietnamese trad
 
 | Element | Role in Liễu | Colors |
 |---|---|---|
-| **Thủy** · Water — nourishes | The ground: background, keywords, numbers | deep ink-teal, river blue, lavender |
-| **Mộc** · Wood — grows | What lives on it: functions, strings, the accent | leaf, young rice, fresh shoot |
-| **Thổ** · Earth — sparingly | Warmth for contrast: types, warnings | sand, ochre |
-| **Hỏa** · Fire — rarely | Only what must interrupt you: errors | soft coral |
+| **Thủy** · Water — nourishes | The ground: background, keywords, numbers | deep ink-moss, river blue, jade water |
+| **Mộc** · Wood — grows | What lives on it: text, functions, strings, the accent | willow leaf, young rice, fresh shoot |
+| **Thổ** · Earth — sparingly | Warmth for contrast: types, warnings | willow bark, ochre |
+| **Hỏa** · Fire — rarely | Only what must interrupt you: errors. No purple in the syntax | soft coral |
 | **Kim** · Metal — avoided | No pure white, no neutral grey; every grey leans green | — |
 
 The symbolism gives the palette its meaning. The colors still had to pass the practical tests below.
@@ -59,18 +59,17 @@ The symbolism gives the palette its meaning. The colors still had to pass the pr
 
 | Role | `lieu-dark` | `lieu-light` |
 |---|---|---|
-| Background | `#141c1f` | `#edf2ef` |
-| Text | `#d2dcd6` | `#1f2e2c` |
-| Comment | `#7e908b` | `#5c6d66` |
-| Keyword — river | `#7ab2dc` | `#1c699a` |
-| Function — leaf | `#81cdac` | `#007a56` |
-| String — young rice | `#d2d88a` | `#6b6f00` |
-| Type — sand | `#dfb490` | `#8d5d30` |
-| Number — lavender | `#c5a9e6` | `#725196` |
-| Special / escape — jade | `#79c2c0` | `#1f7471` |
+| Background | `#141c1a` | `#eff2ec` |
+| Text — willow leaf | `#c5dbc8` | `#213324` |
+| Comment | `#7a8b81` | `#5d6e64` |
+| Keyword — river | `#73adcc` | `#195579` |
+| Function — leaf | `#85cf95` | `#0f6a31` |
+| String — young rice | `#cce298` | `#6b6f0e` |
+| Type — willow bark | `#d3ac8a` | `#80562f` |
+| Number — jade water | `#8bd7d7` | `#007772` |
 | Warning | `#e9c260` | `#8e6000` |
 | Error | `#e18885` | `#aa4144` |
-| Accent — fresh shoot | `#7ae4aa` | `#007d3c` |
+| Accent — fresh shoot | `#85eba3` | `#007c2c` |
 
 ## Install
 
@@ -178,6 +177,8 @@ iterm2/                  iTerm2 color presets
 starship/                Prompt style suggestions
 assets/                  README images
 install.sh               Installer
+palette.json             The palette — single source of truth
+tools/build.py           Regenerate every theme from palette.json
 tools/gen-light.py       Derive the light VS Code theme from the dark one
 tools/build-vsix.sh      Package the VS Code extension (no vsce needed)
 tools/gen-iterm.py       Generate iTerm2 presets from ghostty/
@@ -186,11 +187,10 @@ tools/screenshots.py     Re-render the README images (headless Chrome)
 
 ## Changing colors
 
-1. Edit the dark theme first: `vscode/themes/lieu-dark-color-theme.json`.
-2. Run `tools/gen-light.py` to regenerate the light theme. When you add a new color, add its dark → light pair to the `M` map in the script.
-3. Mirror the hex values in `colors/lieu.lua`, `colors/lieu.vim`, `ghostty/`, `wezterm/colors/` and `chrome*/`, then run `tools/gen-iterm.py`.
-4. Bump `version` in `vscode/package.json` and `chrome*/manifest.json`.
-5. Run `tools/screenshots.py` to refresh the images.
+1. Edit `palette.json`. Each variant lists the same roles (`bg`, `fg`, `keyword`, `function`, `string`, …) and the 16 ANSI colors.
+2. Run `tools/build.py`. It regenerates `ghostty/`, `wezterm/colors/`, `iterm2/`, `chrome*/manifest.json`, the palette blocks in `colors/lieu.lua` and `colors/lieu.vim`, and the light VS Code theme.
+3. The dark VS Code theme (`vscode/themes/lieu-dark-color-theme.json`) is edited by hand. If you add a VS Code-only color there, give it a light pair in `EXTRA` in `tools/gen-light.py`; the script warns about any color without one.
+4. Bump `version` in `vscode/package.json` and `chrome*/manifest.json`, then run `tools/screenshots.py` to refresh the images.
 
 ## License
 
