@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Neovim · Vim · VS Code · Chrome · WezTerm · Ghostty · iTerm2 · Rex · Starship
+  Neovim · Vim · VS Code · T3 Code · Chrome · WezTerm · Ghostty · iTerm2 · Rex · Starship
 </p>
 
 ---
@@ -159,6 +159,14 @@ Double-click `iterm2/lieu-dark.itermcolors` and `iterm2/lieu-light.itermcolors`,
 
 **Settings › Themes › Import Theme** → `ghostty/lieu-dark` and `ghostty/lieu-light`, then set them as the dark and light themes. With the `rex` CLI and Remote Control enabled, `./install.sh rex` does this for you.
 
+### T3 Code
+
+```sh
+t3 theme set t3/lieu.json
+```
+
+One theme that follows your light/dark setting. Or import `t3/lieu.json` in **Settings › Appearance**. T3 copies the file, so after `git pull` run `./install.sh t3` again.
+
 ### Starship
 
 No palette needed. Use ANSI names (`green`, `blue`, `cyan`, `purple`, `yellow`, `red`, `bright-black`, `bright-green`) and the prompt follows the terminal theme. See [`starship/README.md`](starship/README.md).
@@ -173,6 +181,7 @@ vscode/                  VS Code extension (both variants)
 chrome/  chrome-light/   Chrome themes (Manifest V3)
 wezterm/                 WezTerm color schemes + example config
 ghostty/                 Ghostty-format palettes (Ghostty, Rex)
+t3/                      T3 Code theme (light + dark in one file)
 iterm2/                  iTerm2 color presets
 starship/                Prompt style suggestions
 assets/                  README images
@@ -188,7 +197,7 @@ tools/screenshots.py     Re-render the README images (headless Chrome)
 ## Changing colors
 
 1. Edit `palette.json`. Each variant lists the same roles (`bg`, `fg`, `keyword`, `function`, `string`, …) and the 16 ANSI colors.
-2. Run `tools/build.py`. It regenerates `ghostty/`, `wezterm/colors/`, `iterm2/`, `chrome*/manifest.json`, the palette blocks in `colors/lieu.lua` and `colors/lieu.vim`, and the light VS Code theme.
+2. Run `tools/build.py`. It regenerates `ghostty/`, `wezterm/colors/`, `iterm2/`, `t3/`, `chrome*/manifest.json`, the palette blocks in `colors/lieu.lua` and `colors/lieu.vim`, and the light VS Code theme.
 3. The dark VS Code theme (`vscode/themes/lieu-dark-color-theme.json`) is edited by hand. If you add a VS Code-only color there, give it a light pair in `EXTRA` in `tools/gen-light.py`; the script warns about any color without one.
 4. Bump `version` in `vscode/package.json` and `chrome*/manifest.json`, then run `tools/screenshots.py` to refresh the images.
 

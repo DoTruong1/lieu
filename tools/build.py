@@ -3,7 +3,7 @@
 
     tools/build.py
 
-Tạo lại: ghostty/, wezterm/colors/, iterm2/, chrome*/manifest.json, khối bảng màu
+Tạo lại: ghostty/, wezterm/colors/, iterm2/, t3/, chrome*/manifest.json, khối bảng màu
 trong colors/lieu.lua và colors/lieu.vim, và theme VS Code bản sáng (tools/gen-light.py).
 Theme VS Code bản tối (vscode/themes/lieu-dark-color-theme.json) sửa tay.
 """
@@ -147,5 +147,5 @@ if __name__ == '__main__':
     for v in ('dark', 'light'):
         ghostty(v, PAL[v]); wezterm(v, PAL[v]); chrome(v, PAL[v])
     nvim(); vim()
-    for script in ('gen-iterm.py', 'gen-light.py'):
+    for script in ('gen-iterm.py', 'gen-light.py', 'gen-t3.py'):
         subprocess.run([sys.executable, str(ROOT / 'tools' / script)], check=True)

@@ -6,14 +6,14 @@
 #   ./install.sh --dry-run       xem sẽ làm gì, không thay đổi gì
 #   ./install.sh --uninstall     gỡ những gì script đã cài
 #
-# Mục hỗ trợ: nvim vim vscode wezterm ghostty rex chrome starship
+# Mục hỗ trợ: nvim vim vscode wezterm ghostty rex t3 chrome starship
 # File được symlink từ repo, nên `git pull` là cập nhật theme.
 
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
-ALL_TARGETS="nvim vim vscode wezterm ghostty rex chrome starship"
+ALL_TARGETS="nvim vim vscode wezterm ghostty rex t3 chrome starship"
 DRY=0
 UNINSTALL=0
 TARGETS=""
@@ -80,6 +80,7 @@ detected() {
     wezterm)  has wezterm || [ -d /Applications/WezTerm.app ] ;;
     ghostty)  has ghostty || [ -d /Applications/Ghostty.app ] ;;
     rex)      has rex ;;
+    t3)       has t3 ;;
     chrome)   [ -d "/Applications/Google Chrome.app" ] || has google-chrome || has chromium ;;
     starship) has starship ;;
   esac
@@ -141,6 +142,21 @@ do_rex() {
   fi
 }
 
+do_t3() {
+  if [ "$UNINSTALL" = 1 ]; then
+    run t3 theme clear >/dev/null 2>&1 || true
+    run rm -f "${T3CODE_HOME:-$HOME/.t3}/userdata/themes/lieu.json"
+    ok "T3 Code: gỡ theme lieu"
+    return
+  fi
+  if run t3 theme set "$REPO/t3/lieu.json" >/dev/null 2>&1; then
+    ok "T3 Code: theme Liễu (tự đổi sáng/tối)"
+    skip "T3 chép file chứ không symlink: sau git pull, chạy lại ./install.sh t3"
+  else
+    warn "t3 theme set lỗi — tự nhập: Settings › Appearance › Import → t3/lieu.json"
+  fi
+}
+
 do_chrome() {
   if [ "$UNINSTALL" = 1 ]; then skip "Chrome: Settings › Appearance › Theme › Reset to default"; return; fi
   ok "Chrome không cho script cài theme. Làm một lần:"
@@ -161,7 +177,7 @@ for a in "$@"; do
     -u|--uninstall) UNINSTALL=1 ;;
     -h|--help) usage 0 ;;
     all) TARGETS="$ALL_TARGETS" ;;
-    nvim|vim|vscode|wezterm|ghostty|rex|chrome|starship) TARGETS="$TARGETS $a" ;;
+    nvim|vim|vscode|wezterm|ghostty|rex|t3|chrome|starship) TARGETS="$TARGETS $a" ;;
     *) err "không biết mục: $a"; usage 1 ;;
   esac
 done
