@@ -174,6 +174,25 @@ def palette():
     return page(body, 1600, 384, P['dark']['bg'])
 
 
+def social():
+    d = P['dark']
+    sw = ''.join(f'<span style="width:34px;height:34px;border-radius:9px;background:{d[k]};display:inline-block"></span>'
+                 for k in ('kw', 'fn', 'str', 'type', 'num', 'esc', 'warn', 'err'))
+    body = f'''
+<div style="position:relative;width:1280px;height:640px;background:{d['deep']};overflow:hidden;font-family:{UI}">
+  <div style="position:absolute;left:72px;top:92px;width:470px">
+    <div style="font-size:14px;letter-spacing:.2em;color:{d['sig']};font-weight:600">COLORSCHEME</div>
+    <div style="font-size:112px;line-height:1;font-weight:700;color:{d['hi']};letter-spacing:-.03em;margin-top:16px">Liễu</div>
+    <div style="font-size:22px;line-height:1.5;color:{d['muted']};margin-top:24px">Calm dark &amp; light theme<br>for long working days.</div>
+    <div style="display:flex;gap:10px;margin-top:36px">{sw}</div>
+    <div style="font-size:15px;color:{d['cmt']};margin-top:36px;line-height:1.7">Neovim · Vim · VS Code · Chrome<br>WezTerm · Ghostty · iTerm2 · Starship</div>
+  </div>
+  <div style="position:absolute;left:600px;top:56px;transform:scale(.62);transform-origin:top left">{editor('light', 1060, 16)}</div>
+  <div style="position:absolute;left:540px;top:180px;transform:scale(.62);transform-origin:top left">{editor('dark', 1060, 16)}</div>
+</div>'''
+    return page(body, 1280, 640, d['deep'])
+
+
 def chrome_bin():
     cands = [os.environ.get('CHROME'), '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
              shutil.which('google-chrome'), shutil.which('chromium'), shutil.which('chromium-browser')]
@@ -189,7 +208,7 @@ def shoot(name, doc, w, h):
         f.write_text(doc, encoding='utf-8')
         out = OUT / f'{name}.png'
         subprocess.run([chrome_bin(), '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--user-data-dir={tmp}/profile',
-                        '--force-device-scale-factor=2', f'--window-size={w},{h}', f'--screenshot={out}', f.as_uri()],
+                        '--force-device-scale-factor=' + ('1' if name == 'social' else '2'), f'--window-size={w},{h}', f'--screenshot={out}', f.as_uri()],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print(out.relative_to(ROOT))
 
@@ -200,3 +219,4 @@ if __name__ == '__main__':
     shoot('preview-dark', preview('dark'), 1232, 790)
     shoot('preview-light', preview('light'), 1232, 790)
     shoot('palette', palette(), 1600, 384)
+    shoot('social', social(), 1280, 640)

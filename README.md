@@ -10,10 +10,12 @@
 </p>
 
 <p align="center">
-  Neovim · Vim · VS Code · Chrome · WezTerm · Ghostty · Rex · Starship
+  Neovim · Vim · VS Code · Chrome · WezTerm · Ghostty · iTerm2 · Rex · Starship
 </p>
 
 ---
+
+**Liễu** (*Lieu*) is a dark and light colorscheme for **Neovim**, **Vim**, **VS Code**, **WezTerm**, **Ghostty**, **iTerm2** and **Chrome** — a low-contrast, easy-on-the-eyes theme with Treesitter and LSP support that switches between dark and light with your system.
 
 ## Inspiration
 
@@ -138,6 +140,10 @@ theme = light:Lieu-Sang,dark:Lieu
 
 The theme files live in `rex/` (Ghostty format); the installer links them into `~/.config/ghostty/themes/`.
 
+### iTerm2
+
+Double-click `iterm2/Lieu.itermcolors` and `iterm2/Lieu Sang.itermcolors`, then pick them in **Settings › Profiles › Colors** (enable *Use different colors for light mode and dark mode* to follow the system).
+
 ### Rex
 
 **Settings › Themes › Import Theme** → `rex/Lieu` and `rex/Lieu-Sang`, then set them as the dark and light themes. With the `rex` CLI and Remote Control enabled, `./install.sh rex` does this for you.
@@ -155,11 +161,13 @@ vscode/                  VS Code extension (both variants)
 chrome/  chrome-light/   Chrome themes (Manifest V3)
 wezterm/                 WezTerm color schemes + example config
 rex/                     Ghostty-format palettes (Rex, Ghostty)
+iterm2/                  iTerm2 color presets
 starship/                Prompt style suggestions
 assets/                  README images
 install.sh               Installer
 tools/gen-light.py       Derive the light VS Code theme from the dark one
 tools/build-vsix.sh      Package the VS Code extension (no vsce needed)
+tools/gen-iterm.py       Generate iTerm2 presets from rex/
 tools/screenshots.py     Re-render the README images (headless Chrome)
 ```
 
@@ -167,7 +175,7 @@ tools/screenshots.py     Re-render the README images (headless Chrome)
 
 1. Edit the dark theme first: `vscode/themes/lieu-color-theme.json`.
 2. Run `tools/gen-light.py` to regenerate the light theme. When you add a new color, add its dark → light pair to the `M` map in the script.
-3. Mirror the hex values in `colors/lieu.lua`, `colors/lieu.vim`, `rex/`, `wezterm/colors/` and `chrome*/`.
+3. Mirror the hex values in `colors/lieu.lua`, `colors/lieu.vim`, `rex/`, `wezterm/colors/` and `chrome*/`, then run `tools/gen-iterm.py`.
 4. Bump `version` in `vscode/package.json` and `chrome*/manifest.json`.
 5. Run `tools/screenshots.py` to refresh the images.
 
