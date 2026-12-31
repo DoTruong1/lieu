@@ -1,0 +1,5 @@
+.DS_Store
+_v1/
+vscode/build/
+*.vsix
+Cached Theme.pak

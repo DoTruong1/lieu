@@ -1,0 +1,27 @@
+{
+  "name": "lieu-theme",
+  "displayName": "Liễu",
+  "description": "Liễu (Willow) — nền mực xanh nước, chữ màu lá. Dịu mắt cho cả ngày làm việc.",
+  "version": "0.3.1",
+  "publisher": "personal",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Liễu",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lieu-color-theme.json"
+      },
+      {
+        "label": "Liễu Sáng",
+        "uiTheme": "vs",
+        "path": "./themes/lieu-light-color-theme.json"
+      }
+    ]
+  }
+}

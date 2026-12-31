@@ -1,0 +1,23 @@
+# Liễu Sáng (Willow, light) v2 — Ghostty-format palette
+background = edf2ef
+foreground = 1f2e2c
+cursor-color = 007d3c
+cursor-text = edf2ef
+selection-background = c3d9d1
+selection-foreground = 132020
+palette = 0=#1f2e2c
+palette = 1=#aa4144
+palette = 2=#007a56
+palette = 3=#8e6000
+palette = 4=#1c699a
+palette = 5=#725196
+palette = 6=#1f7471
+palette = 7=#c9d3ce
+palette = 8=#5c6d66
+palette = 9=#be5454
+palette = 10=#007d3c
+palette = 11=#a07200
+palette = 12=#317bad
+palette = 13=#8462a9
+palette = 14=#2a8a86
+palette = 15=#f7faf8

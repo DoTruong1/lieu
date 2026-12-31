@@ -1,0 +1,46 @@
+# Liễu Sáng — WezTerm color scheme (https://github.com/DoTruong1/lieu)
+[metadata]
+name = "Liễu Sáng"
+origin_url = "https://github.com/DoTruong1/lieu"
+
+[colors]
+foreground = "#1f2e2c"
+background = "#edf2ef"
+cursor_bg = "#007d3c"
+cursor_fg = "#edf2ef"
+cursor_border = "#007d3c"
+selection_bg = "#c3d9d1"
+selection_fg = "#132020"
+scrollbar_thumb = "#c8d4cf"
+split = "#c8d4cf"
+visual_bell = "#dbe4df"
+compose_cursor = "#8e6000"
+ansi = ["#1f2e2c", "#aa4144", "#007a56", "#8e6000", "#1c699a", "#725196", "#1f7471", "#c9d3ce"]
+brights = ["#5c6d66", "#be5454", "#007d3c", "#a07200", "#317bad", "#8462a9", "#2a8a86", "#f7faf8"]
+
+[colors.indexed]
+
+[colors.tab_bar]
+background = "#dbe4df"
+inactive_tab_edge = "#c8d4cf"
+
+[colors.tab_bar.active_tab]
+bg_color = "#edf2ef"
+fg_color = "#132020"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#dbe4df"
+fg_color = "#4d605b"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#c3d9d1"
+fg_color = "#1f2e2c"
+
+[colors.tab_bar.new_tab]
+bg_color = "#dbe4df"
+fg_color = "#5c6d66"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#c3d9d1"
+fg_color = "#007d3c"

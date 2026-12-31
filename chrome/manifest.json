@@ -1,0 +1,118 @@
+{
+  "manifest_version": 3,
+  "name": "Liễu",
+  "version": "0.3.0",
+  "description": "Liễu (Willow) — nền mực xanh nước, chữ màu lá.",
+  "theme": {
+    "colors": {
+      "frame": [
+        7,
+        11,
+        13
+      ],
+      "frame_inactive": [
+        14,
+        20,
+        22
+      ],
+      "frame_incognito": [
+        7,
+        11,
+        13
+      ],
+      "frame_incognito_inactive": [
+        14,
+        20,
+        22
+      ],
+      "background_tab": [
+        7,
+        11,
+        13
+      ],
+      "background_tab_inactive": [
+        14,
+        20,
+        22
+      ],
+      "toolbar": [
+        43,
+        59,
+        66
+      ],
+      "toolbar_text": [
+        228,
+        235,
+        231
+      ],
+      "toolbar_button_icon": [
+        181,
+        194,
+        188
+      ],
+      "toolbar_button_icon_hover": [
+        228,
+        235,
+        231
+      ],
+      "tab_text": [
+        242,
+        246,
+        244
+      ],
+      "tab_background_text": [
+        159,
+        176,
+        170
+      ],
+      "tab_background_text_inactive": [
+        126,
+        144,
+        139
+      ],
+      "bookmark_text": [
+        194,
+        204,
+        199
+      ],
+      "omnibox_background": [
+        20,
+        28,
+        31
+      ],
+      "omnibox_text": [
+        228,
+        235,
+        231
+      ],
+      "ntp_background": [
+        20,
+        28,
+        31
+      ],
+      "ntp_text": [
+        210,
+        220,
+        214
+      ],
+      "ntp_link": [
+        122,
+        228,
+        170
+      ],
+      "ntp_header": [
+        43,
+        59,
+        66
+      ],
+      "button_background": [
+        43,
+        59,
+        66
+      ]
+    },
+    "properties": {
+      "ntp_logo_alternate": 1
+    }
+  }
+}

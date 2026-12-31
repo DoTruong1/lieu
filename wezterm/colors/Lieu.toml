@@ -1,0 +1,46 @@
+# Liễu — WezTerm color scheme (https://github.com/DoTruong1/lieu)
+[metadata]
+name = "Liễu"
+origin_url = "https://github.com/DoTruong1/lieu"
+
+[colors]
+foreground = "#d2dcd6"
+background = "#141c1f"
+cursor_bg = "#7ae4aa"
+cursor_fg = "#141c1f"
+cursor_border = "#7ae4aa"
+selection_bg = "#2c3d46"
+selection_fg = "#e4ebe7"
+scrollbar_thumb = "#26343a"
+split = "#26343a"
+visual_bell = "#0e1416"
+compose_cursor = "#e9c260"
+ansi = ["#1a2427", "#e18885", "#81cdac", "#e9c260", "#7ab2dc", "#c5a9e6", "#79c2c0", "#c2ccc7"]
+brights = ["#6b7d79", "#f99e9b", "#7ae4aa", "#ffd977", "#90c8f4", "#dbbffe", "#97d4d2", "#e4ebe7"]
+
+[colors.indexed]
+
+[colors.tab_bar]
+background = "#0e1416"
+inactive_tab_edge = "#26343a"
+
+[colors.tab_bar.active_tab]
+bg_color = "#141c1f"
+fg_color = "#e4ebe7"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#0e1416"
+fg_color = "#9fb0aa"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#2c3d46"
+fg_color = "#d2dcd6"
+
+[colors.tab_bar.new_tab]
+bg_color = "#0e1416"
+fg_color = "#7e908b"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#2c3d46"
+fg_color = "#7ae4aa"
