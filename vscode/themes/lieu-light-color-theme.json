@@ -412,6 +412,24 @@
         "foreground": "#8e6000",
         "fontStyle": "strikethrough"
       }
+    },
+    {
+      "name": "Declarations (bold)",
+      "scope": [
+        "meta.definition.function entity.name.function",
+        "meta.definition.method entity.name.function",
+        "meta.function entity.name.function",
+        "entity.name.function.definition",
+        "meta.definition.variable variable.other.constant",
+        "meta.definition.variable variable.other.readwrite",
+        "entity.name.type.class",
+        "entity.name.type.interface",
+        "entity.name.type.alias",
+        "entity.name.type.enum"
+      ],
+      "settings": {
+        "fontStyle": "bold"
+      }
     }
   ],
   "semanticTokenColors": {
@@ -429,6 +447,39 @@
     "variable.readonly": "#213324",
     "variable.defaultLibrary": "#007772",
     "decorator": "#007772",
-    "macro": "#007772"
+    "macro": "#007772",
+    "function.declaration": {
+      "foreground": "#0f6a31",
+      "bold": true
+    },
+    "method.declaration": {
+      "foreground": "#0f6a31",
+      "bold": true
+    },
+    "variable.declaration": {
+      "bold": true
+    },
+    "property.declaration": {
+      "bold": true
+    },
+    "parameter.declaration": {
+      "bold": false
+    },
+    "class.declaration": {
+      "foreground": "#80562f",
+      "bold": true
+    },
+    "interface.declaration": {
+      "foreground": "#80562f",
+      "bold": true
+    },
+    "type.declaration": {
+      "foreground": "#80562f",
+      "bold": true
+    },
+    "enum.declaration": {
+      "foreground": "#80562f",
+      "bold": true
+    }
   }
 }

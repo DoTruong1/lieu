@@ -90,7 +90,11 @@ def chrome(v, c):
         'frame': frame, 'frame_inactive': c['bg_deep'], 'frame_incognito': frame, 'frame_incognito_inactive': c['bg_deep'],
         'background_tab': frame, 'background_tab_inactive': c['bg_deep'],
         'toolbar': toolbar, 'toolbar_text': c['fg_hi'], 'toolbar_button_icon': c['fg2'], 'toolbar_button_icon_hover': c['fg_hi'],
-        'tab_text': c['fg_hi'], 'tab_background_text': c['muted'], 'tab_background_text_inactive': c['comment'],
+        # tab đang chọn: chữ sáng nhất; tab khác: mờ đi; cửa sổ không focus: mờ hơn nữa
+        'tab_text': '#f0f7f1' if dark else '#0c1a10',
+        'tab_background_text': c['comment'] if dark else '#56675d',
+        'tab_background_text_inactive': c['lnr'] if dark else c['subtle'],
+        'tab_text_incognito': '#f0f7f1' if dark else '#0c1a10', 'tab_background_text_incognito': c['comment'] if dark else '#56675d',
         'bookmark_text': c['fg2'], 'omnibox_background': c['bg'] if dark else c['bg_dim'], 'omnibox_text': c['fg_hi'],
         'ntp_background': c['bg'], 'ntp_text': c['fg'], 'ntp_link': c['accent'], 'ntp_header': toolbar, 'button_background': toolbar,
     }

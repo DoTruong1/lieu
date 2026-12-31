@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "lieu-light",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Liễu (Willow) — nền mực xanh nước, chữ màu lá.",
   "theme": {
     "colors": {
@@ -56,19 +56,29 @@
         24
       ],
       "tab_text": [
-        20,
-        36,
-        24
+        12,
+        26,
+        16
       ],
       "tab_background_text": [
-        71,
-        91,
-        80
+        86,
+        103,
+        93
       ],
       "tab_background_text_inactive": [
-        93,
-        110,
-        100
+        102,
+        119,
+        108
+      ],
+      "tab_text_incognito": [
+        12,
+        26,
+        16
+      ],
+      "tab_background_text_incognito": [
+        86,
+        103,
+        93
       ],
       "bookmark_text": [
         48,
