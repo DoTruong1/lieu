@@ -9,11 +9,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'assets'
 
 P = {
-    'dark': dict(name='Liễu', bg='#141c1f', dim='#11181a', deep='#0b1012', panel='#1a2427', sel='#2c3d46', line='#1a2427',
+    'dark': dict(name='lieu-dark', bg='#141c1f', dim='#11181a', deep='#0b1012', panel='#1a2427', sel='#2c3d46', line='#1a2427',
                  border='#26343a', lnr='#606c6a', fg='#d2dcd6', hi='#e4ebe7', fg2='#c2ccc7', muted='#9fb0aa', cmt='#7e908b',
                  kw='#7ab2dc', fn='#81cdac', str='#d2d88a', type='#dfb490', num='#c5a9e6', esc='#79c2c0',
                  warn='#e9c260', err='#e18885', sig='#7ae4aa', add='#81cdac', mod='#7ab2dc'),
-    'light': dict(name='Liễu Sáng', bg='#edf2ef', dim='#e4ebe7', deep='#d7e1dc', panel='#e1e9e5', sel='#c3d9d1', line='#e4ebe7',
+    'light': dict(name='lieu-light', bg='#edf2ef', dim='#e4ebe7', deep='#d7e1dc', panel='#e1e9e5', sel='#c3d9d1', line='#e4ebe7',
                   border='#c8d4cf', lnr='#7e8985', fg='#1f2e2c', hi='#132020', fg2='#2f403c', muted='#4d605b', cmt='#5c6d66',
                   kw='#1c699a', fn='#007a56', str='#6b6f00', type='#8d5d30', num='#725196', esc='#1f7471',
                   warn='#8e6000', err='#aa4144', sig='#007d3c', add='#007a56', mod='#1c699a'),
@@ -47,8 +47,8 @@ WARN_LINE = 18
 
 TERM = [
     [('fn', '~/lieu'), ('p', ' '), ('kw', 'main'), ('p', ' '), ('sig', '❯'), ('fg', ' git log --oneline -3')],
-    [('warn', 'a1c9e02'), ('fg', ' Tách màu cú pháp rõ hơn'), ('cmt', ' (HEAD → main)')],
-    [('warn', '7f30b4d'), ('fg', ' Thêm Liễu Sáng')],
+    [('warn', 'a1c9e02'), ('fg', ' Spread syntax colors'), ('cmt', ' (HEAD → main)')],
+    [('warn', '7f30b4d'), ('fg', ' Add lieu-light')],
     [('fn', '~/lieu'), ('p', ' '), ('kw', 'main'), ('p', ' '), ('err', '[!]'), ('p', ' '), ('sig', '❯'), ('fg', ' ')],
 ]
 

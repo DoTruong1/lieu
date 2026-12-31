@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Liễu Sáng",
-  "version": "0.3.0",
+  "name": "lieu-light",
+  "version": "0.4.0",
   "description": "Liễu (Willow) — nền mực xanh nước, chữ màu lá.",
   "theme": {
     "colors": {

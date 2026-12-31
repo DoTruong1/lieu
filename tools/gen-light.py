@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Sinh Liễu Sáng (VS Code) từ Liễu tối: map từng màu đúng MỘT lần."""
+"""Sinh lieu-light (VS Code) từ lieu-dark: map từng màu đúng MỘT lần."""
 import json, re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-d = json.loads((root/'vscode/themes/lieu-color-theme.json').read_text())
+d = json.loads((root/'vscode/themes/lieu-dark-color-theme.json').read_text())
 M = {'#141c1f':'#edf2ef','#11181a':'#e4ebe7','#1a2427':'#e1e9e5','#1d292d':'#d9e3de','#1f2b2e':'#d5dfda','#23313a':'#d0e0d9','#26343a':'#c8d4cf',
 '#2a383b':'#c9d3ce','#2c3d46':'#c3d9d1','#34474a':'#aebcb6','#606c6a':'#7e8985','#5f716d':'#76877f','#6b7d79':'#66776f','#7e908b':'#5c6d66',
 '#9fb0aa':'#4d605b','#b5c2bc':'#3a4b47','#c2ccc7':'#2f403c','#d2dcd6':'#1f2e2c','#e4ebe7':'#132020',
@@ -18,7 +18,7 @@ def walk(o):
     if isinstance(o, dict): return {k: walk(v) for k, v in o.items()}
     if isinstance(o, list): return [walk(x) for x in o]
     return conv(o)
-L = walk(d); L['name'] = 'Liễu Sáng'; L['type'] = 'light'
+L = walk(d); L['name'] = 'lieu-light'; L['type'] = 'light'
 W = '#f5f8f6'
 L['colors'].update({k: W for k in ['button.foreground','activityBarBadge.foreground','statusBarItem.remoteForeground','statusBar.debuggingForeground',
   'editorWidget.background','editorSuggestWidget.background','editorHoverWidget.background','quickInput.background','notifications.background',

@@ -1,4 +1,4 @@
-# Liễu Sáng (Willow, light) v2 — Ghostty-format palette
+# lieu-light — Liễu colorscheme, Ghostty-format palette (https://github.com/DoTruong1/lieu)
 background = edf2ef
 foreground = 1f2e2c
 cursor-color = 007d3c

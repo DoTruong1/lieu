@@ -1,6 +1,6 @@
 # Starship
 
-Không cần palette riêng. Dùng tên màu ANSI (`green`, `blue`, `cyan`, `purple`, `yellow`, `red`, `bright-black`, `bright-green`) để prompt tự theo theme Liễu / Liễu Sáng của terminal.
+Không cần palette riêng. Dùng tên màu ANSI (`green`, `blue`, `cyan`, `purple`, `yellow`, `red`, `bright-black`, `bright-green`) để prompt tự theo theme lieu-dark / lieu-light của terminal.
 
 ```toml
 [directory]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sinh iterm2/*.itermcolors từ palette Ghostty trong rex/."""
+"""Sinh iterm2/*.itermcolors từ palette Ghostty trong ghostty/."""
 import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 
@@ -23,7 +23,7 @@ def entry(name, h):
             f'\t\t<key>Blue Component</key><real>{b:.6f}</real>\n\t\t<key>Color Space</key><string>sRGB</string>\n'
             f'\t\t<key>Green Component</key><real>{g:.6f}</real>\n\t\t<key>Red Component</key><real>{r:.6f}</real>\n\t</dict>\n')
 
-for src, out in (('rex/Lieu', 'iterm2/Lieu.itermcolors'), ('rex/Lieu-Sang', 'iterm2/Lieu Sang.itermcolors')):
+for src, out in (('ghostty/lieu-dark', 'iterm2/lieu-dark.itermcolors'), ('ghostty/lieu-light', 'iterm2/lieu-light.itermcolors')):
     d, pal = parse(root / src)
     body = ''.join(entry(f'Ansi {i} Color', pal[i]) for i in range(16))
     for key, val in (('Background Color', d['background']), ('Foreground Color', d['foreground']), ('Bold Color', d['foreground']),

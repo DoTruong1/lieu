@@ -1,5 +1,6 @@
 -- Liễu (Willow) — nền mực xanh nước, chữ màu lá.
--- Tự chọn Liễu (dark) / Liễu Sáng (light) theo vim.o.background.
+-- `colorscheme lieu` tự chọn lieu-dark / lieu-light theo vim.o.background.
+-- `colorscheme lieu-dark` / `lieu-light` cố định một bản.
 
 vim.cmd('hi clear')
 if vim.fn.exists('syntax_on') == 1 then vim.cmd('syntax reset') end

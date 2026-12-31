@@ -17,6 +17,8 @@
 
 **Liễu** (*Lieu*) is a dark and light colorscheme for **Neovim**, **Vim**, **VS Code**, **WezTerm**, **Ghostty**, **iTerm2** and **Chrome** — a low-contrast, easy-on-the-eyes theme with Treesitter and LSP support that switches between dark and light with your system.
 
+Two variants, named the same everywhere so they're easy to type in any config: **`lieu-dark`** and **`lieu-light`**.
+
 ## Inspiration
 
 **Liễu** (“willow”) started from a simple wish: a palette you can look at for eight hours and still like the next morning.
@@ -45,17 +47,17 @@ The symbolism gives the palette its meaning. The colors still had to pass the pr
 ## Preview
 
 <p align="center">
-  <img src="assets/preview-dark.png" alt="Liễu (dark) — editor preview" width="49%">
-  <img src="assets/preview-light.png" alt="Liễu Sáng (light) — editor preview" width="49%">
+  <img src="assets/preview-dark.png" alt="lieu-dark — editor preview" width="49%">
+  <img src="assets/preview-light.png" alt="lieu-light — editor preview" width="49%">
 </p>
 
 ## Palette
 
 <p align="center">
-  <img src="assets/palette.png" alt="Liễu and Liễu Sáng color palette" width="100%">
+  <img src="assets/palette.png" alt="lieu-dark and lieu-light color palette" width="100%">
 </p>
 
-| Role | Liễu (dark) | Liễu Sáng (light) |
+| Role | `lieu-dark` | `lieu-light` |
 |---|---|---|
 | Background | `#141c1f` | `#edf2ef` |
 | Text | `#d2dcd6` | `#1f2e2c` |
@@ -101,12 +103,15 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 }
 ```
 
-Covers Treesitter, LSP semantic tokens, diagnostics, diff, terminal colors and common plugins (gitsigns, telescope, nvim-cmp / blink.cmp, which-key, indent-blankline, nvim-tree, neo-tree, mini). The variant follows `vim.o.background`.
+`lieu` follows `vim.o.background`; use `lieu-dark` or `lieu-light` to pin one variant.
+
+Covers Treesitter, LSP semantic tokens, diagnostics, diff, terminal colors and common plugins (gitsigns, telescope, nvim-cmp / blink.cmp, which-key, indent-blankline, nvim-tree, neo-tree, mini).
 
 ### Vim
 
 ```vim
-colorscheme lieu   " ~/.vim/colors/lieu.vim — follows 'background'
+colorscheme lieu        " follows 'background'
+colorscheme lieu-dark   " or pin a variant: lieu-dark / lieu-light
 ```
 
 ### VS Code
@@ -120,8 +125,8 @@ Switch automatically with the OS:
 
 ```jsonc
 "window.autoDetectColorScheme": true,
-"workbench.preferredDarkColorTheme": "Liễu",
-"workbench.preferredLightColorTheme": "Liễu Sáng"
+"workbench.preferredDarkColorTheme": "lieu-dark",
+"workbench.preferredLightColorTheme": "lieu-light"
 ```
 
 ### Chrome
@@ -130,23 +135,30 @@ Open `chrome://extensions` → enable **Developer mode** → **Load unpacked** �
 
 ### WezTerm
 
-Copy `wezterm/colors/*.toml` to `~/.config/wezterm/colors/` (the installer does this), then start from `wezterm/wezterm.lua` — it follows the system appearance live.
+Link `wezterm/colors/*.toml` into `~/.config/wezterm/colors/` (the installer does this), then:
+
+```lua
+config.color_scheme_dirs = { wezterm.home_dir .. '/.config/wezterm/colors' }
+config.color_scheme = 'lieu-dark'   -- or 'lieu-light'
+```
+
+`wezterm/wezterm.lua` shows how to follow the system appearance live.
 
 ### Ghostty
 
 ```ini
-theme = light:Lieu-Sang,dark:Lieu
+theme = light:lieu-light,dark:lieu-dark
 ```
 
-The theme files live in `rex/` (Ghostty format); the installer links them into `~/.config/ghostty/themes/`.
+The theme files live in `ghostty/`; the installer links them into `~/.config/ghostty/themes/`.
 
 ### iTerm2
 
-Double-click `iterm2/Lieu.itermcolors` and `iterm2/Lieu Sang.itermcolors`, then pick them in **Settings › Profiles › Colors** (enable *Use different colors for light mode and dark mode* to follow the system).
+Double-click `iterm2/lieu-dark.itermcolors` and `iterm2/lieu-light.itermcolors`, then pick them in **Settings › Profiles › Colors** (enable *Use different colors for light mode and dark mode* to follow the system).
 
 ### Rex
 
-**Settings › Themes › Import Theme** → `rex/Lieu` and `rex/Lieu-Sang`, then set them as the dark and light themes. With the `rex` CLI and Remote Control enabled, `./install.sh rex` does this for you.
+**Settings › Themes › Import Theme** → `ghostty/lieu-dark` and `ghostty/lieu-light`, then set them as the dark and light themes. With the `rex` CLI and Remote Control enabled, `./install.sh rex` does this for you.
 
 ### Starship
 
@@ -157,25 +169,26 @@ No palette needed. Use ANSI names (`green`, `blue`, `cyan`, `purple`, `yellow`, 
 ```
 colors/lieu.lua          Neovim
 colors/lieu.vim          Vim (defers to lieu.lua inside Neovim)
+colors/lieu-{dark,light}.{lua,vim}  Pinned variants
 vscode/                  VS Code extension (both variants)
 chrome/  chrome-light/   Chrome themes (Manifest V3)
 wezterm/                 WezTerm color schemes + example config
-rex/                     Ghostty-format palettes (Rex, Ghostty)
+ghostty/                 Ghostty-format palettes (Ghostty, Rex)
 iterm2/                  iTerm2 color presets
 starship/                Prompt style suggestions
 assets/                  README images
 install.sh               Installer
 tools/gen-light.py       Derive the light VS Code theme from the dark one
 tools/build-vsix.sh      Package the VS Code extension (no vsce needed)
-tools/gen-iterm.py       Generate iTerm2 presets from rex/
+tools/gen-iterm.py       Generate iTerm2 presets from ghostty/
 tools/screenshots.py     Re-render the README images (headless Chrome)
 ```
 
 ## Changing colors
 
-1. Edit the dark theme first: `vscode/themes/lieu-color-theme.json`.
+1. Edit the dark theme first: `vscode/themes/lieu-dark-color-theme.json`.
 2. Run `tools/gen-light.py` to regenerate the light theme. When you add a new color, add its dark → light pair to the `M` map in the script.
-3. Mirror the hex values in `colors/lieu.lua`, `colors/lieu.vim`, `rex/`, `wezterm/colors/` and `chrome*/`, then run `tools/gen-iterm.py`.
+3. Mirror the hex values in `colors/lieu.lua`, `colors/lieu.vim`, `ghostty/`, `wezterm/colors/` and `chrome*/`, then run `tools/gen-iterm.py`.
 4. Bump `version` in `vscode/package.json` and `chrome*/manifest.json`.
 5. Run `tools/screenshots.py` to refresh the images.
 

@@ -1,4 +1,4 @@
--- Ví dụ ~/.wezterm.lua: dùng Liễu / Liễu Sáng, tự đổi theo chế độ sáng/tối của hệ thống.
+-- Ví dụ ~/.wezterm.lua: dùng lieu-dark / lieu-light, tự đổi theo chế độ sáng/tối của hệ thống.
 -- Chép wezterm/colors/*.toml vào ~/.config/wezterm/colors/ (hoặc trỏ color_scheme_dirs vào repo).
 local wezterm = require('wezterm')
 local config = wezterm.config_builder()
@@ -6,8 +6,8 @@ local config = wezterm.config_builder()
 config.color_scheme_dirs = { wezterm.home_dir .. '/.config/wezterm/colors' }
 
 local function scheme_for(appearance)
-  if appearance:find('Dark') then return 'Liễu' end
-  return 'Liễu Sáng'
+  if appearance:find('Dark') then return 'lieu-dark' end
+  return 'lieu-light'
 end
 config.color_scheme = scheme_for(wezterm.gui and wezterm.gui.get_appearance() or 'Dark')
 

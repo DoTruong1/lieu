@@ -1,4 +1,4 @@
-" Liễu (Willow) — nền mực xanh nước, chữ màu lá. Tự đổi theo &background (dark: Liễu, light: Liễu Sáng)
+" Liễu (Willow) — nền mực xanh nước, chữ màu lá. Tự đổi theo &background (lieu-dark / lieu-light)
 if has('nvim') | runtime colors/lieu.lua | finish | endif
 hi clear
 if exists('syntax_on') | syntax reset | endif

@@ -60,6 +60,18 @@ link() {
   ok "$(pretty "$dest") → ${src#$REPO/}"
 }
 
+# Gỡ symlink tên cũ (Lieu.toml, Lieu-Sang…) do bản cài trước tạo ra
+legacy() {
+  local f
+  for f in "$@"; do
+    if [ -L "$f" ]; then
+      case "$(readlink "$f")" in
+        "$REPO"/*) run rm "$f"; ok "dọn tên cũ $(pretty "$f")" ;;
+      esac
+    fi
+  done
+}
+
 detected() {
   case "$1" in
     nvim)     has nvim ;;
@@ -74,13 +86,15 @@ detected() {
 }
 
 do_nvim() {
-  link "$REPO/colors/lieu.lua" "$CONFIG/nvim/colors/lieu.lua"
-  [ "$UNINSTALL" = 1 ] || skip "bật bằng: vim.cmd.colorscheme('lieu')  (hoặc cài repo qua lazy.nvim)"
+  local f
+  for f in lieu lieu-dark lieu-light; do link "$REPO/colors/$f.lua" "$CONFIG/nvim/colors/$f.lua"; done
+  [ "$UNINSTALL" = 1 ] || skip "bật bằng: vim.cmd.colorscheme('lieu')  — tự theo nền; hoặc 'lieu-dark' / 'lieu-light'"
 }
 
 do_vim() {
-  link "$REPO/colors/lieu.vim" "$HOME/.vim/colors/lieu.vim"
-  [ "$UNINSTALL" = 1 ] || skip "bật bằng: colorscheme lieu  trong ~/.vimrc"
+  local f
+  for f in lieu lieu-dark lieu-light; do link "$REPO/colors/$f.vim" "$HOME/.vim/colors/$f.vim"; done
+  [ "$UNINSTALL" = 1 ] || skip "bật bằng: colorscheme lieu  (hoặc lieu-dark / lieu-light) trong ~/.vimrc"
 }
 
 do_vscode() {
@@ -90,38 +104,40 @@ do_vscode() {
   fi
   run "$REPO/tools/build-vsix.sh" >/dev/null
   run code --install-extension "$REPO/vscode/build/lieu-theme.vsix" --force >/dev/null 2>&1
-  ok "extension Liễu + Liễu Sáng"
+  ok "extension: lieu-dark + lieu-light"
   skip "tự đổi theo hệ thống — thêm vào settings.json:"
   skip '  "window.autoDetectColorScheme": true,'
-  skip '  "workbench.preferredDarkColorTheme": "Liễu",'
-  skip '  "workbench.preferredLightColorTheme": "Liễu Sáng"'
+  skip '  "workbench.preferredDarkColorTheme": "lieu-dark",'
+  skip '  "workbench.preferredLightColorTheme": "lieu-light"'
 }
 
 do_wezterm() {
-  link "$REPO/wezterm/colors/Lieu.toml" "$CONFIG/wezterm/colors/Lieu.toml"
-  link "$REPO/wezterm/colors/Lieu-Sang.toml" "$CONFIG/wezterm/colors/Lieu-Sang.toml"
-  [ "$UNINSTALL" = 1 ] || skip "cấu hình mẫu (tự đổi sáng/tối): wezterm/wezterm.lua"
+  legacy "$CONFIG/wezterm/colors/Lieu.toml" "$CONFIG/wezterm/colors/Lieu-Sang.toml"
+  link "$REPO/wezterm/colors/lieu-dark.toml" "$CONFIG/wezterm/colors/lieu-dark.toml"
+  link "$REPO/wezterm/colors/lieu-light.toml" "$CONFIG/wezterm/colors/lieu-light.toml"
+  [ "$UNINSTALL" = 1 ] || skip "config.color_scheme = 'lieu-dark'  (tự đổi sáng/tối: wezterm/wezterm.lua)"
 }
 
 do_ghostty() {
-  link "$REPO/rex/Lieu" "$CONFIG/ghostty/themes/Lieu"
-  link "$REPO/rex/Lieu-Sang" "$CONFIG/ghostty/themes/Lieu-Sang"
-  [ "$UNINSTALL" = 1 ] || skip "thêm vào config: theme = light:Lieu-Sang,dark:Lieu"
+  legacy "$CONFIG/ghostty/themes/Lieu" "$CONFIG/ghostty/themes/Lieu-Sang"
+  link "$REPO/ghostty/lieu-dark" "$CONFIG/ghostty/themes/lieu-dark"
+  link "$REPO/ghostty/lieu-light" "$CONFIG/ghostty/themes/lieu-light"
+  [ "$UNINSTALL" = 1 ] || skip "thêm vào config: theme = light:lieu-light,dark:lieu-dark"
 }
 
 do_rex() {
   if [ "$UNINSTALL" = 1 ]; then skip "Rex: gỡ theme trong Settings › Themes"; return; fi
   local f fail=0
-  for f in Lieu Lieu-Sang; do
-    run rex do client.theme.import path="$REPO/rex/$f" >/dev/null 2>&1 || fail=1
+  for f in lieu-dark lieu-light; do
+    run rex do client.theme.import path="$REPO/ghostty/$f" >/dev/null 2>&1 || fail=1
   done
   if [ "$fail" = 0 ]; then
-    run rex do client.setting.themes.dark.palette value=Lieu >/dev/null 2>&1 || true
-    run rex do client.setting.themes.light.palette value=Lieu-Sang >/dev/null 2>&1 || true
-    ok "Rex: nhập Lieu (dark) + Lieu-Sang (light)"
+    run rex do client.setting.themes.dark.palette value=lieu-dark >/dev/null 2>&1 || true
+    run rex do client.setting.themes.light.palette value=lieu-light >/dev/null 2>&1 || true
+    ok "Rex: nhập lieu-dark + lieu-light"
   else
     warn "Rex chưa nhận lệnh (cần app đang mở và bật Remote Control)."
-    skip "tự nhập: Settings › Themes › Import Theme → rex/Lieu, rex/Lieu-Sang"
+    skip "tự nhập: Settings › Themes › Import Theme → ghostty/lieu-dark, ghostty/lieu-light"
   fi
 }
 

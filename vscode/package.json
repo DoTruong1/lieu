@@ -1,8 +1,8 @@
 {
   "name": "lieu-theme",
-  "displayName": "Liễu",
+  "displayName": "Liễu (lieu-dark, lieu-light)",
   "description": "Liễu (Willow) — nền mực xanh nước, chữ màu lá. Dịu mắt cho cả ngày làm việc.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "publisher": "personal",
   "engines": {
     "vscode": "^1.70.0"
@@ -13,12 +13,12 @@
   "contributes": {
     "themes": [
       {
-        "label": "Liễu",
+        "label": "lieu-dark",
         "uiTheme": "vs-dark",
-        "path": "./themes/lieu-color-theme.json"
+        "path": "./themes/lieu-dark-color-theme.json"
       },
       {
-        "label": "Liễu Sáng",
+        "label": "lieu-light",
         "uiTheme": "vs",
         "path": "./themes/lieu-light-color-theme.json"
       }
